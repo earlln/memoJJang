@@ -1621,8 +1621,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        var register = FileAssociationMenuItem.IsChecked;
+        SetFileAssociation(FileAssociationMenuItem.IsChecked);
 
+        foreach (var window in Application.Current.Windows.OfType<MainWindow>())
+        {
+            window.RefreshMenuStates();
+        }
+    }
+
+    /// <summary>연결 프로그램 목록에 등록하거나 해제하고 결과를 알려 준다.</summary>
+    private void SetFileAssociation(bool register)
+    {
         try
         {
             if (register)
@@ -1663,10 +1672,46 @@ public partial class MainWindow : Window
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
         }
+    }
 
-        _suppressMenuEvents = true;
-        FileAssociationMenuItem.IsChecked = FileAssociationService.IsRegistered();
-        _suppressMenuEvents = false;
+    private void Settings_Click(object sender, RoutedEventArgs e)
+    {
+        var wasRegistered = FileAssociationService.IsRegistered();
+        var dialog = new SettingsDialog(Settings, wasRegistered) { Owner = this };
+
+        if (dialog.ShowDialog() != true)
+        {
+            return;
+        }
+
+        var draft = dialog.Draft;
+        var themeChanged = draft.Theme != Settings.Theme;
+        var sessionTurnedOff = Settings.RestoreSession && !draft.RestoreSession;
+
+        Settings.CopyPreferencesFrom(draft);
+        SettingsService.Save(Settings);
+
+        if (themeChanged)
+        {
+            ThemeService.Apply(Settings.Theme);
+        }
+
+        if (sessionTurnedOff)
+        {
+            SessionService.Clear();
+        }
+
+        if (dialog.FileAssociationRegistered != wasRegistered)
+        {
+            SetFileAssociation(dialog.FileAssociationRegistered);
+        }
+
+        foreach (var window in Application.Current.Windows.OfType<MainWindow>())
+        {
+            window.ApplyEditorAppearanceToAll();
+            window.RefreshMenuStates();
+            window.UpdateStatusBar();
+        }
     }
 
     private void OpenLaunchedFileAlone_Click(object sender, RoutedEventArgs e)
@@ -2056,6 +2101,9 @@ public partial class MainWindow : Window
                 break;
             case Key.M when shift:
                 ToggleMarkdownPreview();
+                break;
+            case Key.OemComma when !shift:
+                Settings_Click(sender, e);
                 break;
             case Key.F:
                 Find_Click(sender, e);

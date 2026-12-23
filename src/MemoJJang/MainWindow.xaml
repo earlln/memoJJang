@@ -70,6 +70,14 @@
                     <TextBlock x:Name="ThemeToggleGlyph" Text="&#x1F319;" FontSize="13" />
                 </Button>
 
+                <Button DockPanel.Dock="Right"
+                        Style="{StaticResource App.IconButton}"
+                        Padding="7,4"
+                        Click="Settings_Click"
+                        ToolTip="설정 (Ctrl+,)">
+                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="13" />
+                </Button>
+
                 <Menu VerticalAlignment="Center">
 
                     <MenuItem Header="파일(_F)">
@@ -85,6 +93,8 @@
                         <Separator />
                         <MenuItem Header="페이지 설정(_U)..." Click="PageSetup_Click" />
                         <MenuItem Header="인쇄(_P)..." InputGestureText="Ctrl+P" Click="Print_Click" />
+                        <Separator />
+                        <MenuItem Header="설정(_N)..." InputGestureText="Ctrl+," Click="Settings_Click" />
                         <Separator />
                         <MenuItem Header="탭 닫기(_C)" InputGestureText="Ctrl+W" Click="CloseTab_Click" />
                         <MenuItem Header="창 닫기(_I)" InputGestureText="Ctrl+Shift+W" Click="CloseWindow_Click" />

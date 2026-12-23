@@ -1100,6 +1100,13 @@ public partial class MainWindow : Window
             Title = encoding is null ? "열기" : $"열기 ({encoding.DisplayName})"
         };
 
+        // 따로 지정한 폴더가 없으면 현재 문서가 있는 폴더에서 시작한다(메모장과 같은 동작).
+        // 제목 없는 문서라면 지정하지 않아 Windows 가 기억하는 마지막 폴더를 쓴다.
+        if (string.IsNullOrEmpty(initialDirectory) && !string.IsNullOrEmpty(Current?.FilePath))
+        {
+            initialDirectory = Path.GetDirectoryName(Current.FilePath);
+        }
+
         if (!string.IsNullOrEmpty(initialDirectory) && Directory.Exists(initialDirectory))
         {
             dialog.InitialDirectory = initialDirectory;

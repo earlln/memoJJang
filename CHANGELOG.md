@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-23
+
 ### 바뀜
 - **열기 창이 현재 파일이 있는 폴더에서 시작한다**(메모장과 같은 동작).
   제목 없는 문서일 때는 전처럼 Windows 가 기억하는 마지막 폴더에서 시작한다.
@@ -137,7 +139,8 @@
 - **설정 유지** — 테마, 글꼴, 자동 줄 바꿈, 확대 비율, 창 위치·크기, 최근 파일
 - **GitHub Actions 빌드 파이프라인** — Windows 빌드 + `v*` 태그 릴리스 자동 첨부
 
-[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/earlln/memoJJang/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/earlln/memoJJang/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/earlln/memoJJang/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/earlln/memoJJang/compare/v1.1.0...v1.2.0

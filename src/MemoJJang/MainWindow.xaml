@@ -15,7 +15,8 @@
         PreviewDragOver="Window_PreviewDragOver"
         Loaded="Window_Loaded"
         Closing="Window_Closing"
-        PreviewKeyDown="Window_PreviewKeyDown">
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewMouseWheel="Window_PreviewMouseWheel">
 
     <Window.Resources>
 
@@ -80,10 +81,13 @@
                         <Separator />
                         <MenuItem Header="저장(_S)" InputGestureText="Ctrl+S" Click="Save_Click" />
                         <MenuItem Header="다른 이름으로 저장(_A)..." InputGestureText="Ctrl+Shift+S" Click="SaveAs_Click" />
+                        <MenuItem Header="모두 저장(_L)" InputGestureText="Ctrl+Alt+S" Click="SaveAll_Click" />
                         <Separator />
+                        <MenuItem Header="페이지 설정(_U)..." Click="PageSetup_Click" />
                         <MenuItem Header="인쇄(_P)..." InputGestureText="Ctrl+P" Click="Print_Click" />
                         <Separator />
                         <MenuItem Header="탭 닫기(_C)" InputGestureText="Ctrl+W" Click="CloseTab_Click" />
+                        <MenuItem Header="창 닫기(_I)" InputGestureText="Ctrl+Shift+W" Click="CloseWindow_Click" />
                         <MenuItem Header="끝내기(_X)" InputGestureText="Alt+F4" Click="Exit_Click" />
                     </MenuItem>
 

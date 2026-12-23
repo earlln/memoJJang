@@ -49,6 +49,25 @@ public sealed class AppSettings
     /// <summary>Markdown 파일을 열 때 미리 보기를 자동으로 함께 열지 여부.</summary>
     public bool MarkdownPreviewAutoOpen { get; set; } = true;
 
+    // ----- 페이지 설정 (인쇄) -----
+
+    /// <summary>가로 방향으로 인쇄할지 여부.</summary>
+    public bool PrintLandscape { get; set; }
+
+    /// <summary>용지 여백(mm). 메모장 기본값과 같다.</summary>
+    public double PageMarginLeftMm { get; set; } = 20;
+
+    public double PageMarginRightMm { get; set; } = 20;
+
+    public double PageMarginTopMm { get; set; } = 25;
+
+    public double PageMarginBottomMm { get; set; } = 25;
+
+    /// <summary>머리글. &amp;f 파일 이름, &amp;p 쪽 번호, &amp;d 날짜, &amp;t 시간, &amp;l/&amp;c/&amp;r 정렬.</summary>
+    public string PageHeader { get; set; } = "&f";
+
+    public string PageFooter { get; set; } = "페이지 &p";
+
     public double WindowLeft { get; set; } = double.NaN;
 
     public double WindowTop { get; set; } = double.NaN;

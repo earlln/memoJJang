@@ -523,6 +523,9 @@ public partial class MainWindow : Window
                 target.IsModified = false;
             }
 
+            // 시각을 붙이면 TextChanged 가 문서를 '변경됨'으로 표시한다.
+            ApplyLogStamp(target);
+
             if (Settings.MarkdownPreviewAutoOpen && MarkdownRenderer.IsMarkdownFile(full))
             {
                 SetPreviewVisible(target, true);
@@ -1269,9 +1272,36 @@ public partial class MainWindow : Window
         }
 
         var dialog = new PrintDialog();
+        dialog.PrintTicket.PageOrientation = Settings.PrintLandscape
+            ? System.Printing.PageOrientation.Landscape
+            : System.Printing.PageOrientation.Portrait;
+
         if (dialog.ShowDialog() != true)
         {
             return;
+        }
+
+        // 인쇄 대화 상자에서 방향을 바꿨으면 그것을 기억해 둔다.
+        if (dialog.PrintTicket.PageOrientation is { } chosen)
+        {
+            Settings.PrintLandscape = chosen is System.Printing.PageOrientation.Landscape
+                or System.Printing.PageOrientation.ReverseLandscape;
+        }
+
+        const double dipPerMm = 96.0 / 25.4;
+        var margin = new Thickness(
+            Settings.PageMarginLeftMm * dipPerMm,
+            Settings.PageMarginTopMm * dipPerMm,
+            Settings.PageMarginRightMm * dipPerMm,
+            Settings.PageMarginBottomMm * dipPerMm);
+
+        var pageWidth = dialog.PrintableAreaWidth;
+        var pageHeight = dialog.PrintableAreaHeight;
+
+        // 여백이 용지보다 크면 본문이 들어갈 자리가 없으므로 최소 폭을 남긴다.
+        if (margin.Left + margin.Right > pageWidth - 96 || margin.Top + margin.Bottom > pageHeight - 96)
+        {
+            margin = new Thickness(48);
         }
 
         var paragraph = new Paragraph(new Run(document.Text));
@@ -1279,15 +1309,66 @@ public partial class MainWindow : Window
         {
             FontFamily = document.Editor.FontFamily,
             FontSize = Settings.FontSize * 96.0 / 72.0,
-            PagePadding = new Thickness(60),
+            FontWeight = document.Editor.FontWeight,
+            FontStyle = document.Editor.FontStyle,
+            Foreground = Brushes.Black,
+            Background = Brushes.White,
+            PagePadding = margin,
             ColumnWidth = double.PositiveInfinity,
-            PageWidth = dialog.PrintableAreaWidth,
-            PageHeight = dialog.PrintableAreaHeight
+            PageWidth = pageWidth,
+            PageHeight = pageHeight
         };
 
         IDocumentPaginatorSource source = flow;
-        dialog.PrintDocument(source.DocumentPaginator, document.DisplayName);
+        var paginator = new HeaderFooterPaginator(
+            source.DocumentPaginator,
+            margin,
+            Settings.PageHeader,
+            Settings.PageFooter,
+            document.DisplayName,
+            new Typeface(document.Editor.FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal),
+            10 * 96.0 / 72.0);
+
+        dialog.PrintDocument(paginator, document.DisplayName);
     }
+
+    private void PageSetup_Click(object sender, RoutedEventArgs e)
+    {
+        var dialog = new PageSetupDialog(Settings) { Owner = this };
+        if (dialog.ShowDialog() == true)
+        {
+            SettingsService.Save(Settings);
+        }
+    }
+
+    /// <summary>
+    /// 변경된 탭을 모두 저장한다. 제목 없는 문서는 다른 이름으로 저장 창을 띄우며,
+    /// 거기서 취소하면 나머지 저장도 멈춘다.
+    /// </summary>
+    private void SaveAll_Click(object sender, RoutedEventArgs e)
+    {
+        var selected = Current;
+
+        foreach (var document in _documents.Where(d => d.IsModified).ToList())
+        {
+            if (document.FilePath is null)
+            {
+                Tabs.SelectedItem = document.Item;
+            }
+
+            if (!SaveDocument(document, saveAs: false))
+            {
+                return;
+            }
+        }
+
+        if (selected is not null && _documents.Contains(selected))
+        {
+            Tabs.SelectedItem = selected.Item;
+        }
+    }
+
+    private void CloseWindow_Click(object sender, RoutedEventArgs e) => Close();
 
     private void CloseTab_Click(object sender, RoutedEventArgs e)
     {
@@ -1335,6 +1416,33 @@ public partial class MainWindow : Window
 
     private void SelectAll_Click(object sender, RoutedEventArgs e) => Current?.Editor.SelectAll();
 
+    /// <summary>시간/날짜(F5)와 .LOG 기능이 함께 쓰는 형식. 메모장과 같은 "오후 3:12 2026-12-23".</summary>
+    private static string TimeStamp() =>
+        DateTime.Now.ToString("tt h:mm yyyy-MM-dd", CultureInfo.CurrentCulture);
+
+    /// <summary>
+    /// 메모장의 .LOG 기능: 첫 줄이 정확히 ".LOG" 인 파일을 열면 끝에 새 줄로 현재 시각을 붙이고
+    /// 그 다음 줄에 커서를 둔다. 문서는 변경된 상태가 된다.
+    /// </summary>
+    private static void ApplyLogStamp(DocumentTab document)
+    {
+        var editor = document.Editor;
+        var text = editor.Text;
+
+        var firstLineEnd = text.IndexOf("\r\n", StringComparison.Ordinal);
+        var firstLine = firstLineEnd < 0 ? text : text[..firstLineEnd];
+        if (!string.Equals(firstLine, ".LOG", StringComparison.Ordinal))
+        {
+            return;
+        }
+
+        var prefix = text.EndsWith("\r\n", StringComparison.Ordinal) ? string.Empty : "\r\n";
+        editor.CaretIndex = text.Length;
+        editor.SelectedText = prefix + TimeStamp() + "\r\n";
+        editor.CaretIndex = editor.Text.Length;
+        editor.ScrollToEnd();
+    }
+
     private void TimeDate_Click(object sender, RoutedEventArgs e)
     {
         var editor = Current?.Editor;
@@ -1343,7 +1451,7 @@ public partial class MainWindow : Window
             return;
         }
 
-        var stamp = DateTime.Now.ToString("tt h:mm yyyy-MM-dd", CultureInfo.CurrentCulture);
+        var stamp = TimeStamp();
         var index = editor.SelectionStart;
         editor.SelectedText = stamp;
         editor.CaretIndex = index + stamp.Length;
@@ -1721,6 +1829,68 @@ public partial class MainWindow : Window
     //  단축키
     // ==================================================================
 
+    /// <summary>Ctrl+1~8 은 그 순서의 탭, Ctrl+9 는 마지막 탭(브라우저·메모장과 같은 규칙).</summary>
+    private static int? TryGetTabNumber(Key key)
+    {
+        if (key is >= Key.D1 and <= Key.D9)
+        {
+            return key - Key.D0;
+        }
+
+        if (key is >= Key.NumPad1 and <= Key.NumPad9)
+        {
+            return key - Key.NumPad0;
+        }
+
+        return null;
+    }
+
+    private void SelectTabByNumber(int number)
+    {
+        var count = Tabs.Items.Count;
+        if (count == 0)
+        {
+            return;
+        }
+
+        var index = number == 9 ? count - 1 : number - 1;
+        if (index < count)
+        {
+            Tabs.SelectedIndex = index;
+        }
+    }
+
+    private void SelectAdjacentTab(int step)
+    {
+        var count = Tabs.Items.Count;
+        if (count < 2)
+        {
+            return;
+        }
+
+        Tabs.SelectedIndex = ((Tabs.SelectedIndex + step) % count + count) % count;
+    }
+
+    /// <summary>Ctrl + 마우스 휠로 확대/축소.</summary>
+    private void Window_PreviewMouseWheel(object sender, MouseWheelEventArgs e)
+    {
+        if ((Keyboard.Modifiers & ModifierKeys.Control) != ModifierKeys.Control || e.Delta == 0)
+        {
+            return;
+        }
+
+        if (e.Delta > 0)
+        {
+            ZoomIn_Click(sender, e);
+        }
+        else
+        {
+            ZoomOut_Click(sender, e);
+        }
+
+        e.Handled = true;
+    }
+
     private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
     {
         var ctrl = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
@@ -1767,8 +1937,39 @@ public partial class MainWindow : Window
             return;
         }
 
-        switch (e.Key)
+        // Alt 가 함께 눌리면 실제 키는 SystemKey 에 들어온다.
+        var alt = (Keyboard.Modifiers & ModifierKeys.Alt) == ModifierKeys.Alt;
+        var key = e.Key == Key.System ? e.SystemKey : e.Key;
+
+        if (alt)
         {
+            if (key == Key.S && !shift)
+            {
+                SaveAll_Click(sender, e);
+                e.Handled = true;
+            }
+
+            return;
+        }
+
+        if (TryGetTabNumber(key) is { } tabNumber)
+        {
+            SelectTabByNumber(tabNumber);
+            e.Handled = true;
+            return;
+        }
+
+        switch (key)
+        {
+            case Key.Tab:
+            case Key.PageDown when !shift:
+            case Key.PageUp when !shift:
+                var backward = key == Key.PageUp || (key == Key.Tab && shift);
+                SelectAdjacentTab(backward ? -1 : 1);
+                break;
+            case Key.W when shift:
+                CloseWindow_Click(sender, e);
+                break;
             case Key.T when !shift:
                 NewTab_Click(sender, e);
                 break;

@@ -85,6 +85,33 @@ public sealed class AppSettings
 
     public const int MaxRecentFiles = 10;
 
+    /// <summary>
+    /// 설정 창에서 다루는 사용자 선택 항목만 복사한다.
+    /// 창 위치·크기, 확대 비율, 최근 파일처럼 사용하면서 저절로 기억되는 값은 건드리지 않는다.
+    /// </summary>
+    public void CopyPreferencesFrom(AppSettings source)
+    {
+        Theme = source.Theme;
+        WordWrap = source.WordWrap;
+        ShowStatusBar = source.ShowStatusBar;
+        FontFamily = source.FontFamily;
+        FontSize = source.FontSize;
+        FontBold = source.FontBold;
+        FontItalic = source.FontItalic;
+        DefaultEncodingId = source.DefaultEncodingId;
+        DefaultLineEnding = source.DefaultLineEnding;
+        RestoreSession = source.RestoreSession;
+        OpenLaunchedFileAlone = source.OpenLaunchedFileAlone;
+        MarkdownPreviewAutoOpen = source.MarkdownPreviewAutoOpen;
+        PrintLandscape = source.PrintLandscape;
+        PageMarginLeftMm = source.PageMarginLeftMm;
+        PageMarginRightMm = source.PageMarginRightMm;
+        PageMarginTopMm = source.PageMarginTopMm;
+        PageMarginBottomMm = source.PageMarginBottomMm;
+        PageHeader = source.PageHeader;
+        PageFooter = source.PageFooter;
+    }
+
     public void PushRecentFile(string path)
     {
         RecentFiles.RemoveAll(p => string.Equals(p, path, StringComparison.OrdinalIgnoreCase));

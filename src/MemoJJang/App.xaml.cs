@@ -19,8 +19,8 @@ public partial class App : Application
         Settings = SettingsService.Load();
         ThemeService.Apply(Settings.Theme);
 
-        // 연결 프로그램으로 등록돼 있는데 exe 위치가 바뀌었으면 경로를 고쳐 둔다.
-        FileAssociationService.RefreshIfMoved();
+        // 연결 프로그램 등록 경로를 갱신하고, 이전 버전이 남긴 연결 항목을 정리한다.
+        FileAssociationService.RefreshOnStartup();
 
         var window = new MainWindow(e.Args);
         window.Show();

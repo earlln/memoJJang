@@ -153,6 +153,11 @@
                                   Header="종료 시 탭 유지(_K)"
                                   IsCheckable="True"
                                   Click="RestoreSession_Click" />
+                        <MenuItem x:Name="OpenLaunchedFileAloneMenuItem"
+                                  Header="파일로 실행하면 그 파일만 열기(_F)"
+                                  ToolTip="탐색기에서 파일을 열 때 이전 탭을 복원하지 않고 해당 파일 하나만 엽니다. 보관된 탭은 다음에 메모짱을 그냥 실행하면 복원됩니다."
+                                  IsCheckable="True"
+                                  Click="OpenLaunchedFileAlone_Click" />
                     </MenuItem>
 
                     <MenuItem Header="도움말(_H)">

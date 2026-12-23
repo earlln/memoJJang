@@ -40,6 +40,12 @@ public sealed class AppSettings
     /// <summary>종료 시 열려 있던 탭을 다음 실행에서 복원할지 여부.</summary>
     public bool RestoreSession { get; set; } = true;
 
+    /// <summary>
+    /// 탐색기 등에서 파일을 지정해 실행했을 때 이전 탭을 복원하지 않고 그 파일만 연다.
+    /// 이렇게 연 창은 세션을 건드리지 않으므로 보관된 탭은 다음 일반 실행에서 그대로 복원된다.
+    /// </summary>
+    public bool OpenLaunchedFileAlone { get; set; }
+
     /// <summary>Markdown 파일을 열 때 미리 보기를 자동으로 함께 열지 여부.</summary>
     public bool MarkdownPreviewAutoOpen { get; set; } = true;
 

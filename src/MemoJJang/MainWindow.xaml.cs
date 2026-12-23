@@ -39,6 +39,11 @@ public partial class MainWindow : Window
     private IDataObject? _lastDragData;
     private DispatcherTimer? _previewTimer;
 
+    /// <summary>
+    /// 파일만 단독으로 연 창인지 여부. 이 창은 세션을 복원하지도, 저장하거나 지우지도 않는다.
+    /// </summary>
+    private bool _isStandaloneLaunch;
+
     private static AppSettings Settings => App.Settings;
 
     public MainWindow() : this(Array.Empty<string>())
@@ -82,7 +87,10 @@ public partial class MainWindow : Window
 
         var opened = false;
 
-        if (isFirstWindow && Settings.RestoreSession)
+        _isStandaloneLaunch = Settings.OpenLaunchedFileAlone &&
+            _startupArgs.Any(arg => !string.IsNullOrWhiteSpace(arg) && File.Exists(arg));
+
+        if (isFirstWindow && Settings.RestoreSession && !_isStandaloneLaunch)
         {
             opened |= RestoreSession();
         }
@@ -109,7 +117,7 @@ public partial class MainWindow : Window
     {
         var isLastWindow = Application.Current.Windows.OfType<MainWindow>().Count() <= 1;
 
-        if (Settings.RestoreSession && isLastWindow)
+        if (Settings.RestoreSession && isLastWindow && !_isStandaloneLaunch)
         {
             SaveSession();
         }
@@ -124,7 +132,8 @@ public partial class MainWindow : Window
                 }
             }
 
-            if (isLastWindow)
+            // 단독 창은 보관된 세션을 지우면 안 된다(다음 일반 실행에서 복원돼야 한다).
+            if (isLastWindow && !_isStandaloneLaunch)
             {
                 SessionService.Clear();
             }
@@ -1026,6 +1035,8 @@ public partial class MainWindow : Window
         WordWrapMenuItem.IsChecked = Settings.WordWrap;
         StatusBarMenuItem.IsChecked = Settings.ShowStatusBar;
         RestoreSessionMenuItem.IsChecked = Settings.RestoreSession;
+        OpenLaunchedFileAloneMenuItem.IsChecked = Settings.OpenLaunchedFileAlone;
+        OpenLaunchedFileAloneMenuItem.IsEnabled = Settings.RestoreSession;
         MarkdownAutoPreviewMenuItem.IsChecked = Settings.MarkdownPreviewAutoOpen;
         MarkdownPreviewMenuItem.IsChecked = Current?.IsPreviewVisible == true;
         ThemeLightMenuItem.IsChecked = Settings.Theme == AppTheme.Light;
@@ -1477,12 +1488,24 @@ public partial class MainWindow : Window
         }
 
         Settings.RestoreSession = RestoreSessionMenuItem.IsChecked;
+        OpenLaunchedFileAloneMenuItem.IsEnabled = Settings.RestoreSession;
 
         if (!Settings.RestoreSession)
         {
             SessionService.Clear();
         }
 
+        SettingsService.Save(Settings);
+    }
+
+    private void OpenLaunchedFileAlone_Click(object sender, RoutedEventArgs e)
+    {
+        if (_suppressMenuEvents)
+        {
+            return;
+        }
+
+        Settings.OpenLaunchedFileAlone = OpenLaunchedFileAloneMenuItem.IsChecked;
         SettingsService.Save(Settings);
     }
 

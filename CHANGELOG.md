@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-23
+
 ### 추가됨
 - **파일로 실행하면 그 파일만 열기** (보기 메뉴) — 탐색기 등에서 파일을 지정해 실행하면
   이전 탭을 복원하지 않고 그 파일만 연다. 이 창은 세션을 저장하거나 지우지 않으므로
@@ -22,6 +24,7 @@
 
 ### 바뀜
 - 인쇄 시 글꼴 굵기·기울임을 반영하고, 다크 테마에서도 흰 바탕에 검은 글자로 찍는다.
+- 창 제목 표기가 `메모짱 ver1.3 by Earlln.com` 으로 바뀌었다.
 
 ## [1.2.1] - 2026-09-03
 
@@ -130,7 +133,8 @@
 - **설정 유지** — 테마, 글꼴, 자동 줄 바꿈, 확대 비율, 창 위치·크기, 최근 파일
 - **GitHub Actions 빌드 파이프라인** — Windows 빌드 + `v*` 태그 릴리스 자동 첨부
 
-[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/earlln/memoJJang/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/earlln/memoJJang/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/earlln/memoJJang/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/earlln/memoJJang/compare/v1.0.0...v1.1.0

@@ -15,16 +15,16 @@ MAJOR . MINOR . PATCH
 | **MINOR** | 기능이 추가될 때 (기존 동작은 그대로) |
 | **PATCH** | 버그 수정, 문구 수정, 성능 개선 |
 
-사용자에게 보이는 짧은 버전(`ver1.1`)은 `MAJOR.MINOR` 입니다.
-창 제목에는 이 짧은 버전이, `도움말 > 메모짱 정보` 에는 전체 버전이 표시됩니다.
+창 제목과 `도움말 > 메모짱 정보` 모두 전체 버전(`ver1.4.1`)을 표시합니다.
+(1.4.0 까지는 창 제목에 `MAJOR.MINOR` 만 보였으나, PATCH 릴리스를 구분할 수 없어 바꾸었습니다.)
 
 ## 2. 단일 출처
 
 버전 값은 **`Directory.Build.props` 한 곳**에만 적습니다.
 
 ```xml
-<VersionPrefix>1.1.0</VersionPrefix>
-<DisplayVersion>1.1</DisplayVersion>
+<VersionPrefix>1.4.1</VersionPrefix>
+<DisplayVersion>$(VersionPrefix)</DisplayVersion>
 ```
 
 여기서 다음이 자동으로 파생됩니다.
@@ -60,7 +60,7 @@ chore(ci): windows-latest 러너로 전환
 ## 5. 릴리스 절차
 
 1. `CHANGELOG.md` 의 `[Unreleased]` 항목을 새 버전 항목으로 옮기고 날짜를 적습니다.
-2. `Directory.Build.props` 의 `VersionPrefix` / `DisplayVersion` 을 올립니다.
+2. `Directory.Build.props` 의 `VersionPrefix` 를 올립니다. (`DisplayVersion` 은 이 값을 그대로 따릅니다.)
 3. 커밋합니다.
    ```powershell
    git commit -am "chore(release): v1.1.0"

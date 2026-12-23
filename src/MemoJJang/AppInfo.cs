@@ -17,14 +17,14 @@ public static class AppInfo
     /// <summary>홈페이지.</summary>
     public const string Homepage = "https://earlln.com";
 
-    /// <summary>창 제목에 표시되는 짧은 버전 (예: "1.0").</summary>
+    /// <summary>창 제목에 표시되는 버전 (예: "1.4.1").</summary>
     public static string DisplayVersion { get; } = ReadDisplayVersion();
 
     /// <summary>전체 시맨틱 버전 (예: "1.0.0").</summary>
     public static string FullVersion { get; } =
         typeof(AppInfo).Assembly.GetName().Version?.ToString(3) ?? "1.0.0";
 
-    /// <summary>창 제목 접미사: "메모짱 ver1.0 by Earlln.com".</summary>
+    /// <summary>창 제목 접미사: "메모짱 ver1.4.1 by Earlln.com".</summary>
     public static string TitleSuffix => $"{ProductName} ver{DisplayVersion} by {Vendor}";
 
     /// <summary>파일이 없는 새 문서의 기본 이름.</summary>
@@ -50,6 +50,6 @@ public static class AppInfo
         }
 
         var v = typeof(AppInfo).Assembly.GetName().Version;
-        return v is null ? "1.0" : $"{v.Major}.{v.Minor}";
+        return v?.ToString(3) ?? "1.0.0";
     }
 }

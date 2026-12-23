@@ -5,8 +5,10 @@
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-23
+
 ### 바뀜
-- **창 제목에 전체 버전을 표시한다** (`메모짱 ver1.4.1 by Earlln.com`).
+- **창 제목에 전체 버전을 표시한다** (`메모짱 ver1.4.2 by Earlln.com`).
   지금까지는 `MAJOR.MINOR` 만 보여서 1.4.0 과 1.4.1 을 창 제목으로 구분할 수 없었다.
   `DisplayVersion` 은 이제 `VersionPrefix` 를 그대로 따르므로 릴리스 때 따로 고치지 않아도 된다.
 
@@ -171,7 +173,8 @@
 - **설정 유지** — 테마, 글꼴, 자동 줄 바꿈, 확대 비율, 창 위치·크기, 최근 파일
 - **GitHub Actions 빌드 파이프라인** — Windows 빌드 + `v*` 태그 릴리스 자동 첨부
 
-[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/earlln/memoJJang/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/earlln/memoJJang/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/earlln/memoJJang/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/earlln/memoJJang/compare/v1.3.0...v1.3.1

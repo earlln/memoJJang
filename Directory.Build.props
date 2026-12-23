@@ -9,7 +9,7 @@
     ============================================================
   -->
   <PropertyGroup>
-    <VersionPrefix>1.4.1</VersionPrefix>
+    <VersionPrefix>1.4.2</VersionPrefix>
     <!-- 창 제목에 보이는 버전. 전체 버전(MAJOR.MINOR.PATCH)을 그대로 쓴다. -->
     <DisplayVersion>$(VersionPrefix)</DisplayVersion>
   </PropertyGroup>

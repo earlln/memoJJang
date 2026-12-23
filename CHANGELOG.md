@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-23
+
 ### 추가됨
 - **연결 프로그램 목록에 등록** (보기 메뉴) — 켜면 텍스트 파일을 오른쪽 클릭했을 때
   `연결 프로그램` 목록에 메모짱이 나타나고, 끄면 등록한 내용을 모두 지운다.
@@ -13,6 +15,9 @@
   - 확장자의 `OpenWithProgids` 에만 추가하고 기본 앱은 바꾸지 않는다(사용자가 직접 `항상`을 고른다).
   - 등록된 상태에서 다른 위치의 exe 를 실행하면 등록 경로를 그 exe 로 고친다.
     exe 하나로 배포하므로 옮기거나 새 버전을 받아도 연결이 깨지지 않게 하기 위함이다.
+
+### 바뀜
+- 창 제목 표기가 `메모짱 ver1.4 by Earlln.com` 으로 바뀌었다.
 
 ## [1.3.1] - 2026-12-23
 
@@ -148,7 +153,8 @@
 - **설정 유지** — 테마, 글꼴, 자동 줄 바꿈, 확대 비율, 창 위치·크기, 최근 파일
 - **GitHub Actions 빌드 파이프라인** — Windows 빌드 + `v*` 태그 릴리스 자동 첨부
 
-[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/earlln/memoJJang/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/earlln/memoJJang/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/earlln/memoJJang/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/earlln/memoJJang/compare/v1.2.0...v1.2.1

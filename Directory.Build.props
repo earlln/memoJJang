@@ -9,9 +9,9 @@
     ============================================================
   -->
   <PropertyGroup>
-    <VersionPrefix>1.3.1</VersionPrefix>
+    <VersionPrefix>1.4.0</VersionPrefix>
     <!-- 사용자에게 보이는 짧은 버전 (창 제목에 사용) -->
-    <DisplayVersion>1.3</DisplayVersion>
+    <DisplayVersion>1.4</DisplayVersion>
   </PropertyGroup>
 
   <PropertyGroup>

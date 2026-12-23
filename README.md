@@ -8,7 +8,7 @@
 
 ![플랫폼](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4)
 ![런타임](https://img.shields.io/badge/.NET-8.0--windows-512BD4)
-![버전](https://img.shields.io/badge/version-1.4.0-2F6FED)
+![버전](https://img.shields.io/badge/version-1.4.1-2F6FED)
 
 ---
 

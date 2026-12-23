@@ -5,6 +5,8 @@
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-23
+
 ### 고쳐짐
 - **연결 프로그램 목록에 메모짱이 버전별로 여러 개 보이던 문제.**
   새 버전마다 exe 이름이 달라(`MemoJJang-v1.3.0-win-x64.exe` 등) `다른 앱 선택` 으로 고를 때마다
@@ -164,7 +166,8 @@
 - **설정 유지** — 테마, 글꼴, 자동 줄 바꿈, 확대 비율, 창 위치·크기, 최근 파일
 - **GitHub Actions 빌드 파이프라인** — Windows 빌드 + `v*` 태그 릴리스 자동 첨부
 
-[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/earlln/memoJJang/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/earlln/memoJJang/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/earlln/memoJJang/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/earlln/memoJJang/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/earlln/memoJJang/compare/v1.2.1...v1.3.0

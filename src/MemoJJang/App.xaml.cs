@@ -19,6 +19,9 @@ public partial class App : Application
         Settings = SettingsService.Load();
         ThemeService.Apply(Settings.Theme);
 
+        // 연결 프로그램으로 등록돼 있는데 exe 위치가 바뀌었으면 경로를 고쳐 둔다.
+        FileAssociationService.RefreshIfMoved();
+
         var window = new MainWindow(e.Args);
         window.Show();
     }

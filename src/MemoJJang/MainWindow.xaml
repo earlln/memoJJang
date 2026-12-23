@@ -162,6 +162,12 @@
                                   ToolTip="탐색기에서 파일을 열 때 이전 탭을 복원하지 않고 해당 파일 하나만 엽니다. 보관된 탭은 다음에 메모짱을 그냥 실행하면 복원됩니다."
                                   IsCheckable="True"
                                   Click="OpenLaunchedFileAlone_Click" />
+                        <Separator />
+                        <MenuItem x:Name="FileAssociationMenuItem"
+                                  Header="연결 프로그램 목록에 등록(_A)"
+                                  ToolTip="텍스트 파일을 오른쪽 클릭했을 때 '연결 프로그램' 목록에 메모짱이 나타나게 합니다. 현재 사용자에게만 적용되며 관리자 권한이 필요 없습니다."
+                                  IsCheckable="True"
+                                  Click="FileAssociation_Click" />
                     </MenuItem>
 
                     <MenuItem Header="도움말(_H)">

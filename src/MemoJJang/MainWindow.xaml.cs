@@ -1040,6 +1040,7 @@ public partial class MainWindow : Window
         RestoreSessionMenuItem.IsChecked = Settings.RestoreSession;
         OpenLaunchedFileAloneMenuItem.IsChecked = Settings.OpenLaunchedFileAlone;
         OpenLaunchedFileAloneMenuItem.IsEnabled = Settings.RestoreSession;
+        FileAssociationMenuItem.IsChecked = FileAssociationService.IsRegistered();
         MarkdownAutoPreviewMenuItem.IsChecked = Settings.MarkdownPreviewAutoOpen;
         MarkdownPreviewMenuItem.IsChecked = Current?.IsPreviewVisible == true;
         ThemeLightMenuItem.IsChecked = Settings.Theme == AppTheme.Light;
@@ -1611,6 +1612,61 @@ public partial class MainWindow : Window
         }
 
         SettingsService.Save(Settings);
+    }
+
+    private void FileAssociation_Click(object sender, RoutedEventArgs e)
+    {
+        if (_suppressMenuEvents)
+        {
+            return;
+        }
+
+        var register = FileAssociationMenuItem.IsChecked;
+
+        try
+        {
+            if (register)
+            {
+                FileAssociationService.Register();
+
+                MessageBox.Show(
+                    this,
+                    "이제 텍스트 파일을 오른쪽 클릭하면 '연결 프로그램' 목록에 메모짱이 나타납니다.\n" +
+                    $"({string.Join(" ", FileAssociationService.Extensions)})\n\n" +
+                    "더블클릭할 때 항상 메모짱으로 열려면:\n" +
+                    "파일 오른쪽 클릭 → 연결 프로그램 → 다른 앱 선택 → 메모짱 → '항상'\n\n" +
+                    "메모짱 exe 파일을 옮기거나 새 버전을 받았다면, 그 exe 를 한 번 실행하면 등록된 위치가 자동으로 갱신됩니다.\n" +
+                    "exe 를 지우기 전에는 이 메뉴로 등록을 해제해 주세요.",
+                    AppInfo.TitleSuffix,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+            else
+            {
+                FileAssociationService.Unregister();
+
+                MessageBox.Show(
+                    this,
+                    "연결 프로그램 목록에서 메모짱을 해제했습니다.\n\n" +
+                    "이미 기본 앱으로 메모짱을 골라 두었다면 Windows 설정 → 앱 → 기본 앱에서 다른 앱으로 바꿔 주세요.",
+                    AppInfo.TitleSuffix,
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Information);
+            }
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(
+                this,
+                $"연결 프로그램 {(register ? "등록" : "해제")}에 실패했습니다.\n\n{ex.Message}",
+                AppInfo.TitleSuffix,
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
+
+        _suppressMenuEvents = true;
+        FileAssociationMenuItem.IsChecked = FileAssociationService.IsRegistered();
+        _suppressMenuEvents = false;
     }
 
     private void OpenLaunchedFileAlone_Click(object sender, RoutedEventArgs e)
